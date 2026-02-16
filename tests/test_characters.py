@@ -1,5 +1,5 @@
 import pytest
-from characters import Character, Warrior, Mage, Rogue
+from characters import Character, Warrior, Mage, Rogue, Goblin, Orc, Dragon
 
 
 def test_character_initialization():
@@ -107,3 +107,30 @@ def test_rogue_backstab():
     # Backstab has 30% chance for double damage
     damage = rogue.attack(target)
     assert damage >= 13  # 18 - 5 = 13 minimum
+
+
+def test_goblin_stats():
+    """Test Goblin has low stats."""
+    goblin = Goblin()
+    assert goblin.name == "Goblin"
+    assert goblin.max_hp == 30
+    assert goblin.attack_power == 8
+    assert goblin.defense == 2
+
+
+def test_orc_stats():
+    """Test Orc has medium stats."""
+    orc = Orc()
+    assert orc.name == "Orc"
+    assert orc.max_hp == 60
+    assert orc.attack_power == 12
+    assert orc.defense == 5
+
+
+def test_dragon_stats():
+    """Test Dragon has high stats."""
+    dragon = Dragon()
+    assert dragon.name == "Dragon"
+    assert dragon.max_hp == 150
+    assert dragon.attack_power == 25
+    assert dragon.defense == 15

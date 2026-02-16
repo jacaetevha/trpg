@@ -161,3 +161,51 @@ class Rogue(Character):
             attack_power *= 2
 
         return target.take_damage(attack_power)
+
+
+class Goblin(Character):
+    """Goblin - weak enemy found in early rooms.
+
+    Low HP, low attack, minimal defense.
+    """
+
+    def __init__(self):
+        """Initialize a Goblin with low stats."""
+        super().__init__(
+            name="Goblin",
+            max_hp=30,
+            attack_power=8,
+            defense=2
+        )
+
+
+class Orc(Character):
+    """Orc - medium strength enemy.
+
+    Moderate HP, decent attack, some defense.
+    """
+
+    def __init__(self):
+        """Initialize an Orc with medium stats."""
+        super().__init__(
+            name="Orc",
+            max_hp=60,
+            attack_power=12,
+            defense=5
+        )
+
+
+class Dragon(Character):
+    """Dragon - powerful boss enemy.
+
+    Very high HP, high attack, strong defense.
+    """
+
+    def __init__(self):
+        """Initialize a Dragon with high stats."""
+        super().__init__(
+            name="Dragon",
+            max_hp=150,
+            attack_power=25,
+            defense=15
+        )
