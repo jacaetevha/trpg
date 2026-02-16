@@ -3,6 +3,8 @@
 This module contains the Character base class and all player and monster classes.
 """
 
+import random
+
 
 class Character:
     """Base class for all characters (players and monsters).
@@ -153,8 +155,6 @@ class Rogue(Character):
         Returns:
             int: Actual damage dealt
         """
-        import random
-
         # 30% chance for critical hit (double damage)
         attack_power = self.attack_power
         if random.random() < 0.3:
