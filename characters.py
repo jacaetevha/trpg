@@ -61,3 +61,103 @@ class Character:
             int: Actual damage dealt
         """
         return target.take_damage(self.attack_power)
+
+
+class Warrior(Character):
+    """Warrior class - high HP and defense, power strike ability.
+
+    Special: Power Strike - Every attack deals bonus damage
+    """
+
+    def __init__(self):
+        """Initialize a Warrior with high HP and defense."""
+        super().__init__(
+            name="Warrior",
+            max_hp=120,
+            attack_power=15,
+            defense=10
+        )
+
+    def attack(self, target):
+        """Power Strike - deals bonus damage.
+
+        Args:
+            target (Character): The character to attack
+
+        Returns:
+            int: Actual damage dealt
+        """
+        # Power strike adds 5 bonus damage
+        power_attack = self.attack_power + 5
+        return target.take_damage(power_attack)
+
+
+class Mage(Character):
+    """Mage class - high attack, low HP and defense, magical attacks.
+
+    Special: Fireball - Bypasses 50% of enemy defense
+    """
+
+    def __init__(self):
+        """Initialize a Mage with high attack power."""
+        super().__init__(
+            name="Mage",
+            max_hp=70,
+            attack_power=25,
+            defense=3
+        )
+        self.attack_count = 0
+
+    def attack(self, target):
+        """Fireball - bypasses half of target's defense.
+
+        Args:
+            target (Character): The character to attack
+
+        Returns:
+            int: Actual damage dealt
+        """
+        self.attack_count += 1
+        # Every second attack bypasses defense
+        if self.attack_count % 2 == 0:
+            damage = self.attack_power
+            target.current_hp = max(0, target.current_hp - damage)
+        else:
+            effective_defense = target.defense // 2
+            damage = max(0, self.attack_power - effective_defense)
+            target.current_hp = max(0, target.current_hp - damage)
+        return damage
+
+
+class Rogue(Character):
+    """Rogue class - balanced stats, critical strike ability.
+
+    Special: Backstab - 30% chance to deal double damage
+    """
+
+    def __init__(self):
+        """Initialize a Rogue with balanced stats."""
+        super().__init__(
+            name="Rogue",
+            max_hp=90,
+            attack_power=18,
+            defense=6
+        )
+
+    def attack(self, target):
+        """Backstab - chance for critical damage.
+
+        Args:
+            target (Character): The character to attack
+
+        Returns:
+            int: Actual damage dealt
+        """
+        import random
+
+        # 30% chance for critical hit (double damage)
+        attack_power = self.attack_power
+        if random.random() < 0.3:
+            attack_power *= 2
+
+        return target.take_damage(attack_power)

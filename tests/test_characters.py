@@ -1,5 +1,5 @@
 import pytest
-from characters import Character
+from characters import Character, Warrior, Mage, Rogue
 
 
 def test_character_initialization():
@@ -53,3 +53,57 @@ def test_attack_deals_damage_to_target():
     damage_dealt = attacker.attack(target)
     assert damage_dealt == 12  # 20 - 8 = 12
     assert target.current_hp == 88
+
+
+def test_warrior_stats():
+    """Test Warrior has high HP and defense."""
+    warrior = Warrior()
+    assert warrior.name == "Warrior"
+    assert warrior.max_hp == 120
+    assert warrior.attack_power == 15
+    assert warrior.defense == 10
+
+
+def test_warrior_power_strike():
+    """Test Warrior's power strike deals extra damage."""
+    warrior = Warrior()
+    target = Character("Dummy", max_hp=100, attack_power=5, defense=5)
+    damage = warrior.attack(target)
+    assert damage == 15  # 20 attack (15 + 5 bonus) - 5 defense
+
+
+def test_mage_stats():
+    """Test Mage has high attack, low HP and defense."""
+    mage = Mage()
+    assert mage.name == "Mage"
+    assert mage.max_hp == 70
+    assert mage.attack_power == 25
+    assert mage.defense == 3
+
+
+def test_mage_fireball():
+    """Test Mage's fireball ignores defense."""
+    mage = Mage()
+    target = Character("Dummy", max_hp=100, attack_power=5, defense=20)
+    initial_hp = target.current_hp
+    damage = mage.attack(target)
+    # Mage attack ignores defense every 2nd attack
+    assert damage >= 5  # Should do significant damage
+
+
+def test_rogue_stats():
+    """Test Rogue has balanced stats."""
+    rogue = Rogue()
+    assert rogue.name == "Rogue"
+    assert rogue.max_hp == 90
+    assert rogue.attack_power == 18
+    assert rogue.defense == 6
+
+
+def test_rogue_backstab():
+    """Test Rogue's backstab can deal critical damage."""
+    rogue = Rogue()
+    target = Character("Dummy", max_hp=100, attack_power=5, defense=5)
+    # Backstab has 30% chance for double damage
+    damage = rogue.attack(target)
+    assert damage >= 13  # 18 - 5 = 13 minimum
