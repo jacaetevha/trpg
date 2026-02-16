@@ -1,0 +1,522 @@
+============================================================
+DUNGEON CRAWLER - SAMPLE GAMEPLAY
+============================================================
+
+This file demonstrates a complete playthrough of the dungeon crawler
+game, showing all major features and game mechanics.
+
+============================================================
+
+$ python game.py
+
+============================================================
+        WELCOME TO THE DUNGEON CRAWLER!
+============================================================
+
+Brave adventurer, you stand at the entrance of a dark dungeon.
+Deep within lies a fearsome Dragon guarding ancient treasure.
+Choose your class wisely and prepare for battle!
+
+=== Choose Your Class ===
+1. Warrior - High HP and defense, powerful strikes (HP: 120, ATK: 15+5, DEF: 10)
+2. Mage - High attack, low defense, magical powers (HP: 70, ATK: 25, DEF: 3)
+3. Rogue - Balanced stats, critical strikes (HP: 90, ATK: 18, DEF: 6)
+
+Enter your choice (1-3): 1
+
+You have chosen the Warrior!
+
+=== Available Commands ===
+move <direction> - Move in a direction (north, south, east, west)
+stats - Display your current stats
+inventory - View your inventory
+look - Look around the current room
+help - Show this command list
+quit - Quit the game
+
+You enter the dungeon entrance. Your adventure begins!
+
+=== Current Location ===
+You are in the dungeon entrance. The air is cold and damp.
+Exits: north
+
+> stats
+
+=== Warrior Stats ===
+HP: 120/120
+Attack: 15
+Defense: 10
+
+> inventory
+
+=== Inventory ===
+Your inventory is empty.
+
+> look
+
+=== Current Location ===
+You are in the dungeon entrance. The air is cold and damp.
+Exits: north
+
+> move north
+
+You enter a dark corridor. Shadows dance on the walls.
+
+=== COMBAT INITIATED ===
+
+Your HP: 120/120
+Goblin HP: 30/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 3
+
+=== Warrior Stats ===
+HP: 120/120
+Attack: 15
+Defense: 10
+
+Your HP: 120/120
+Goblin HP: 30/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Goblin!
+Goblin deals 0 damage to you!
+
+Your HP: 120/120
+Goblin HP: 12/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Goblin!
+
+*** You defeated the Goblin! ***
+
+=== Current Location ===
+You are in a dark corridor. Shadows dance on the walls.
+Exits: north, east
+
+> look
+
+=== Current Location ===
+You are in a dark corridor. Shadows dance on the walls.
+Exits: north, east
+
+> move east
+
+You enter a glittering chamber. Something valuable is here!
+You found a Sword!
+
+=== Current Location ===
+You are in a glittering chamber. Something valuable is here!
+Exits: north
+
+> inventory
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+
+> move south
+
+You can't go that way!
+
+> move west
+
+You enter a dark corridor. Shadows dance on the walls.
+
+=== Current Location ===
+You are in a dark corridor. Shadows dance on the walls.
+Exits: north, east
+
+> move north
+
+You enter a guard room. The air smells of sweat and steel.
+
+=== COMBAT INITIATED ===
+
+Your HP: 120/120
+Orc HP: 60/60
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Orc!
+Orc deals 2 damage to you!
+
+Your HP: 118/120
+Orc HP: 42/60
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Orc!
+Orc deals 2 damage to you!
+
+Your HP: 116/120
+Orc HP: 24/60
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Orc!
+Orc deals 2 damage to you!
+
+Your HP: 114/120
+Orc HP: 6/60
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Orc!
+
+*** You defeated the Orc! ***
+
+=== Current Location ===
+You are in a guard room. The air smells of sweat and steel.
+Exits: north, west
+
+> stats
+
+=== Warrior Stats ===
+HP: 114/120
+Attack: 15
+Defense: 10
+
+> move west
+
+You enter a hidden alcove. A secret cache of supplies!
+You found a Health Potion!
+
+=== Current Location ===
+You are in a hidden alcove. A secret cache of supplies!
+Exits:
+
+> inventory
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+2. Health Potion - Restores 30 HP
+
+> look
+
+=== Current Location ===
+You are in a hidden alcove. A secret cache of supplies!
+Exits:
+
+> move east
+
+You enter a guard room. The air smells of sweat and steel.
+
+=== Current Location ===
+You are in a guard room. The air smells of sweat and steel.
+Exits: north, west
+
+> move north
+
+You enter a wide chamber. Multiple passages branch from here.
+
+=== Current Location ===
+You are in a wide chamber. Multiple passages branch from here.
+Exits: north, east
+
+> look
+
+=== Current Location ===
+You are in a wide chamber. Multiple passages branch from here.
+Exits: north, east
+
+> move east
+
+You enter a shadowy room. Darkness lurks in the corners.
+
+=== COMBAT INITIATED ===
+
+Your HP: 114/120
+Goblin HP: 30/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Goblin!
+Goblin deals 0 damage to you!
+
+Your HP: 114/120
+Goblin HP: 12/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 2
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+2. Health Potion - Restores 30 HP
+
+Enter item number (or 0 to cancel): 2
+
+Item used successfully!
+Goblin deals 0 damage to you!
+
+Your HP: 120/120
+Goblin HP: 12/30
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 18 damage to Goblin!
+
+*** You defeated the Goblin! ***
+
+=== Current Location ===
+You are in a shadowy room. Darkness lurks in the corners.
+Exits: north
+
+> stats
+
+=== Warrior Stats ===
+HP: 120/120
+Attack: 15
+Defense: 10
+
+> inventory
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+
+> move north
+
+You enter a vault. Ancient riches line the walls!
+You found a Staff!
+
+=== Current Location ===
+You are in a vault. Ancient riches line the walls!
+Exits:
+
+> inventory
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+2. Staff - A magical staff that channels arcane energy
+
+> look
+
+=== Current Location ===
+You are in a vault. Ancient riches line the walls!
+Exits:
+
+> move south
+
+You enter a shadowy room. Darkness lurks in the corners.
+
+=== Current Location ===
+You are in a shadowy room. Darkness lurks in the corners.
+Exits: north
+
+> move west
+
+You enter a wide chamber. Multiple passages branch from here.
+
+=== Current Location ===
+You are in a wide chamber. Multiple passages branch from here.
+Exits: north, east
+
+> move north
+
+You enter the dragon's lair. Heat and smoke fill the chamber!
+
+=== COMBAT INITIATED ===
+
+Your HP: 120/120
+Dragon HP: 150/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 3
+
+=== Warrior Stats ===
+HP: 120/120
+Attack: 15
+Defense: 10
+
+Your HP: 120/120
+Dragon HP: 150/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 2
+
+=== Inventory ===
+1. Sword - A sharp blade for close combat
+2. Staff - A magical staff that channels arcane energy
+
+Enter item number (or 0 to cancel): 1
+
+Item used successfully!
+Dragon deals 15 damage to you!
+
+Your HP: 105/120
+Dragon HP: 150/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 3
+
+=== Warrior Stats ===
+HP: 105/120
+Attack: 25
+Defense: 10
+
+Your HP: 105/120
+Dragon HP: 150/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 28 damage to Dragon!
+Dragon deals 15 damage to you!
+
+Your HP: 90/120
+Dragon HP: 122/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 28 damage to Dragon!
+Dragon deals 15 damage to you!
+
+Your HP: 75/120
+Dragon HP: 94/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 28 damage to Dragon!
+Dragon deals 15 damage to you!
+
+Your HP: 60/120
+Dragon HP: 66/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 2
+
+=== Inventory ===
+1. Staff - A magical staff that channels arcane energy
+
+Enter item number (or 0 to cancel): 1
+
+Item used successfully!
+Dragon deals 15 damage to you!
+
+Your HP: 45/120
+Dragon HP: 66/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 3
+
+=== Warrior Stats ===
+HP: 45/120
+Attack: 37
+Defense: 10
+
+Your HP: 45/120
+Dragon HP: 66/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 40 damage to Dragon!
+Dragon deals 15 damage to you!
+
+Your HP: 30/120
+Dragon HP: 26/150
+
+Combat Options:
+1. Attack
+2. Use Item
+3. Display Stats
+
+Choose action: 1
+
+You deal 40 damage to Dragon!
+
+*** You defeated the Dragon! ***
+
+============================================================
+    CONGRATULATIONS! YOU HAVE DEFEATED THE DRAGON!
+============================================================
+
+You are victorious, brave Warrior!
+The dungeon is cleared and peace is restored!
