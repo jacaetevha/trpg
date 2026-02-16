@@ -122,3 +122,124 @@ class Axe(Weapon):
             description="A heavy weapon that deals massive damage",
             attack_bonus=15
         )
+
+
+class Consumable(Item):
+    """Base class for consumable items.
+
+    Consumables are single-use items that provide temporary or permanent
+    benefits to characters.
+
+    Attributes:
+        name (str): The name of the consumable.
+        description (str): A description of the consumable.
+    """
+
+    def __init__(self, name: str, description: str):
+        """Initialize a consumable item.
+
+        Args:
+            name: The name of the consumable.
+            description: A description of the consumable.
+        """
+        super().__init__(name, description)
+
+    def use(self, character):
+        """Use the consumable on a character.
+
+        This method should be overridden by subclasses to implement
+        specific consumable effects.
+
+        Args:
+            character: The character to use the consumable on.
+        """
+        pass
+
+
+class HealthPotion(Consumable):
+    """A health potion that restores 30 HP.
+
+    Health potions heal the character but cannot exceed their max HP.
+    """
+
+    def __init__(self):
+        """Initialize a health potion."""
+        super().__init__(
+            name="Health Potion",
+            description="Restores 30 HP"
+        )
+
+    def use(self, character):
+        """Restore 30 HP to the character, capped at max HP.
+
+        Args:
+            character: The character to heal.
+        """
+        character.current_hp = min(character.max_hp, character.current_hp + 30)
+
+
+class StrengthPotion(Consumable):
+    """A strength potion that increases attack power by 5.
+
+    Strength potions permanently increase the character's attack power.
+    """
+
+    def __init__(self):
+        """Initialize a strength potion."""
+        super().__init__(
+            name="Strength Potion",
+            description="Increases attack power by 5"
+        )
+
+    def use(self, character):
+        """Increase character's attack power by 5.
+
+        Args:
+            character: The character to strengthen.
+        """
+        character.attack_power += 5
+
+
+class DefensePotion(Consumable):
+    """A defense potion that increases defense by 5.
+
+    Defense potions permanently increase the character's defense.
+    """
+
+    def __init__(self):
+        """Initialize a defense potion."""
+        super().__init__(
+            name="Defense Potion",
+            description="Increases defense by 5"
+        )
+
+    def use(self, character):
+        """Increase character's defense by 5.
+
+        Args:
+            character: The character to fortify.
+        """
+        character.defense += 5
+
+
+class MaxHealthPotion(Consumable):
+    """A max health potion that increases max HP by 20.
+
+    Max health potions permanently increase both max HP and current HP.
+    """
+
+    def __init__(self):
+        """Initialize a max health potion."""
+        super().__init__(
+            name="Max Health Potion",
+            description="Increases max HP by 20"
+        )
+
+    def use(self, character):
+        """Increase character's max HP and current HP by 20.
+
+        Args:
+            character: The character to empower.
+        """
+        character.max_hp += 20
+        character.current_hp += 20
