@@ -34,6 +34,14 @@ class Item:
         """
         pass
 
+    def is_consumable(self):
+        """Check if this item is a consumable.
+
+        Returns:
+            bool: True if this is a consumable item, False otherwise.
+        """
+        return False
+
 
 class Weapon(Item):
     """Base class for weapons.
@@ -145,6 +153,14 @@ class Consumable(Item):
             description: A description of the consumable.
         """
         super().__init__(name, description)
+
+    def is_consumable(self):
+        """Check if this item is a consumable.
+
+        Returns:
+            bool: True for consumable items.
+        """
+        return True
 
     def use(self, character):
         """Use the consumable on a character.

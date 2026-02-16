@@ -50,8 +50,7 @@ class Combat:
         item.use(self.player)
 
         # Only remove consumables, keep weapons
-        from items import Consumable
-        if isinstance(item, Consumable):
+        if item.is_consumable():
             self.player.inventory.pop(item_index)
 
         return True

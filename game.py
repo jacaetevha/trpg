@@ -8,7 +8,6 @@ from colorama import Fore, Style, init
 from characters import Warrior, Mage, Rogue
 from dungeon import Dungeon
 from combat import Combat
-from rooms import MonsterRoom, BossRoom, TreasureRoom
 
 # Initialize colorama
 init(autoreset=True)
@@ -113,9 +112,9 @@ class Game:
         print(f"\n{Fore.GREEN}{message}{Style.RESET_ALL}")
 
         # Check if we need to start combat
-        if isinstance(room, MonsterRoom) and not room.cleared:
+        if room.is_monster_room() and not room.cleared:
             self.start_combat(room.monster, room)
-        elif isinstance(room, BossRoom) and not room.cleared:
+        elif room.is_boss_room() and not room.cleared:
             self.start_combat(room.boss, room)
 
     def start_combat(self, monster, room):
@@ -203,7 +202,7 @@ class Game:
             bool: True if player has won, False otherwise
         """
         room = self.dungeon.current_room
-        if isinstance(room, BossRoom) and room.cleared:
+        if room.is_boss_room() and room.cleared:
             return True
         return False
 

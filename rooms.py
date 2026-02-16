@@ -57,6 +57,22 @@ class Room:
         """
         raise NotImplementedError("Subclasses must implement enter()")
 
+    def is_monster_room(self):
+        """Check if this is a monster room.
+
+        Returns:
+            bool: True if this is a MonsterRoom, False otherwise.
+        """
+        return False
+
+    def is_boss_room(self):
+        """Check if this is a boss room.
+
+        Returns:
+            bool: True if this is a BossRoom, False otherwise.
+        """
+        return False
+
 
 class EmptyRoom(Room):
     """
@@ -111,6 +127,14 @@ class MonsterRoom(Room):
             return f"You enter {self.description}. The room is safe, the {self.monster.name} has been defeated."
         else:
             return f"You enter {self.description}. A {self.monster.name} attacks!"
+
+    def is_monster_room(self):
+        """Check if this is a monster room.
+
+        Returns:
+            bool: True for MonsterRoom.
+        """
+        return True
 
 
 class TreasureRoom(Room):
@@ -187,3 +211,11 @@ class BossRoom(Room):
             return f"You enter {self.description}. The {self.boss.name} has been defeated."
         else:
             return f"You enter {self.description}. The {self.boss.name} awaits!"
+
+    def is_boss_room(self):
+        """Check if this is a boss room.
+
+        Returns:
+            bool: True for BossRoom.
+        """
+        return True
