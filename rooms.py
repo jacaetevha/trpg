@@ -5,6 +5,7 @@ This module defines the Room base class and various room types including
 EmptyRoom, MonsterRoom, TreasureRoom, and BossRoom.
 """
 
+__DIRECTIONS__ = { "north" : "south", "south" : "north", "east" : "west", "west" : "east" }
 
 class Room:
     """
@@ -33,7 +34,13 @@ class Room:
             direction (str): The direction of the exit (e.g., "north", "south").
             room (Room): The room that this exit leads to.
         """
+        if direction not in __DIRECTIONS__:
+            raise ValueError(f"Invalid direction: {direction}. Valid directions are: {list(__DIRECTIONS__.keys())}")
+        if direction in self.exits:
+            return
         self.exits[direction] = room
+        opposite_direction = __DIRECTIONS__[direction]
+        room.add_exit(opposite_direction, self)
 
     def enter(self, player):
         """

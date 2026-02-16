@@ -50,29 +50,20 @@ class Dungeon:
         # Connect rooms to create branching paths
         # Main path: room1 -> room2 -> room5 -> room7 -> room10
         room1.add_exit("north", room2)
-        room2.add_exit("south", room1)
         room2.add_exit("north", room5)
-        room5.add_exit("south", room2)
         room5.add_exit("north", room7)
-        room7.add_exit("south", room5)
         room7.add_exit("north", room10)
-        room10.add_exit("south", room7)
 
         # Branch 1: room2 -> room3 -> room4
         room2.add_exit("east", room3)
-        room3.add_exit("west", room2)
         room3.add_exit("north", room4)
-        room4.add_exit("south", room3)
 
         # Branch 2: room5 -> room6
         room5.add_exit("west", room6)
-        room6.add_exit("east", room5)
 
         # Branch 3: room7 -> room8 -> room9
         room7.add_exit("east", room8)
-        room8.add_exit("west", room7)
         room8.add_exit("north", room9)
-        room9.add_exit("south", room8)
 
         # Set entrance and starting position
         self.entrance = room1
