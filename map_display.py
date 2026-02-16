@@ -88,9 +88,12 @@ class MapDisplay:
         """
         CELL_WIDTH = 10  # Width of each room cell
         CONN_WIDTH = 1   # Width of connection character
+        # Total width: 5 cells (10 each) + 4 connectors (1 each) = 54
+        TOTAL_WIDTH = (self.GRID_SIZE * CELL_WIDTH) + ((self.GRID_SIZE - 1) * CONN_WIDTH)
 
         lines = []
-        lines.append("\n╔═══════════════════════════════════════════════════════╗")
+        lines.append("\n")
+        lines.append("╔═══════════════════════════════════════════════════════╗")
         lines.append("║                    DUNGEON MAP                        ║")
         lines.append("╠═══════════════════════════════════════════════════════╣")
 
@@ -112,7 +115,8 @@ class MapDisplay:
                     if x < self.GRID_SIZE - 1:
                         parts.append(" " * CONN_WIDTH)
 
-                conn_line = "║ " + "".join(parts) + " ║"
+                content = "".join(parts)
+                conn_line = "║ " + content.ljust(TOTAL_WIDTH) + "║"
                 lines.append(conn_line)
 
             # Render rooms and horizontal connections
@@ -141,12 +145,13 @@ class MapDisplay:
                     if x < self.GRID_SIZE - 1:
                         parts.append(" ")
 
-            room_line = "║ " + "".join(parts) + " ║"
+            content = "".join(parts)
+            room_line = "║ " + content.ljust(TOTAL_WIDTH) + "║"
             lines.append(room_line)
 
         lines.append("╠═══════════════════════════════════════════════════════╣")
-        lines.append("║  Legend: [[ YOU ]] = Current Position                ║")
-        lines.append("║          [======] = Room    ─│ = Connections         ║")
+        lines.append("║ Legend: [[ YOU ]] = Current Position                  ║")
+        lines.append("║         [======] = Room    ─│ = Connections           ║")
         lines.append("╚═══════════════════════════════════════════════════════╝")
 
         return "\n".join(lines)
