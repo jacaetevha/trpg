@@ -54,9 +54,8 @@ class Game:
         else:
             return False
 
-        # Initialize player inventory and equipped weapon
+        # Initialize player inventory
         self.player.inventory = []
-        self.player.equipped_weapon = None
         return True
 
     def display_room(self):

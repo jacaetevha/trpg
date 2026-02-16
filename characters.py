@@ -31,6 +31,7 @@ class Character:
         self.current_hp = max_hp
         self.attack_power = attack_power
         self.defense = defense
+        self.equipped_weapon = None
 
     def is_alive(self):
         """Check if character is still alive.
@@ -71,7 +72,7 @@ class Character:
             weapon: The weapon to equip (must have attack_bonus attribute)
         """
         # Unequip current weapon if one is equipped
-        if hasattr(self, 'equipped_weapon') and self.equipped_weapon is not None:
+        if self.equipped_weapon is not None:
             self.attack_power -= self.equipped_weapon.attack_bonus
 
         # Equip new weapon
