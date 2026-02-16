@@ -1,7 +1,7 @@
 import pytest
 from combat import Combat
 from characters import Warrior, Goblin, Orc
-from items import HealthPotion, Sword
+from items import HealthPotion, Sword, Staff
 
 def test_combat_initialization():
     player = Warrior()
@@ -82,6 +82,7 @@ def test_weapon_kept_after_use():
     player = Warrior()
     initial_attack = player.attack_power
     player.inventory = [Sword()]
+    player.equipped_weapon = None
     monster = Goblin()
     combat = Combat(player, monster)
 
@@ -89,3 +90,22 @@ def test_weapon_kept_after_use():
     combat.use_item(0)
     assert len(player.inventory) == 1  # Weapon kept
     assert player.attack_power == initial_attack + 10  # Sword effect applied
+
+def test_weapon_replaces_previous_weapon():
+    """Test that equipping a new weapon replaces the previous weapon's bonus."""
+    player = Warrior()
+    initial_attack = player.attack_power
+    player.inventory = [Sword(), Staff()]
+    player.equipped_weapon = None
+    monster = Goblin()
+    combat = Combat(player, monster)
+
+    # Equip sword (+10 attack)
+    combat.use_item(0)
+    assert player.attack_power == initial_attack + 10
+    assert player.equipped_weapon.name == "Sword"
+
+    # Equip staff (+12 attack) - should replace sword, not stack
+    combat.use_item(1)
+    assert player.attack_power == initial_attack + 12  # Not +22!
+    assert player.equipped_weapon.name == "Staff"

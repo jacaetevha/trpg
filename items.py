@@ -58,10 +58,18 @@ class Weapon(Item):
     def use(self, character):
         """Equip the weapon to a character, increasing their attack power.
 
+        If the character already has a weapon equipped, unequips it first.
+
         Args:
             character: The character to equip the weapon to.
         """
+        # Unequip current weapon if one is equipped
+        if hasattr(character, 'equipped_weapon') and character.equipped_weapon is not None:
+            character.attack_power -= character.equipped_weapon.attack_bonus
+
+        # Equip new weapon
         character.attack_power += self.attack_bonus
+        character.equipped_weapon = self
 
 
 class Sword(Weapon):
