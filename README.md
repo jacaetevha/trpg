@@ -4,7 +4,7 @@ A text-based dungeon exploration game built with Python using object-oriented pr
 
 ## Author
 
-[Your Name Here]
+Owen Rogers
 
 ## How to Run
 
@@ -48,8 +48,6 @@ This implementation includes the following creative features (15 points total):
    - Magenta for inventory
 
 5. **Boss Battle (4 pts)** - Final boss room with powerful Dragon enemy that must be defeated to win
-
-6. **Player Name Customization (2 pts)** - Choose a custom name for your character during creation
 
 **Total: 15 points**
 
@@ -114,19 +112,6 @@ None at this time.
 ├── dungeon.py           # Dungeon class for room layout
 ├── combat.py            # Combat system
 ├── game.py              # Main game loop
-├── tests/               # Unit tests
-│   ├── test_characters.py
-│   ├── test_items.py
-│   ├── test_rooms.py
-│   ├── test_dungeon.py
-│   ├── test_combat.py
-│   └── test_game.py
 ├── requirements.txt     # Python dependencies
 └── README.md           # This file
-```
-
-## Running Tests
-
-```bash
-pytest tests/ -v
 ```
