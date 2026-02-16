@@ -1,0 +1,41 @@
+2
+move north
+1
+1
+1
+move east
+move west
+move north
+1
+1
+1
+1
+1
+1
+move west
+move east
+move north
+move east
+1
+1
+1
+move north
+move south
+move west
+move north
+1
+1
+2
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+quit

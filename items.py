@@ -134,6 +134,22 @@ class Axe(Weapon):
         )
 
 
+class MagicSword(Weapon):
+    """A magic sword weapon that provides +25 attack power.
+
+    Magic swords are legendary weapons imbued with arcane power,
+    perfect for defeating powerful foes.
+    """
+
+    def __init__(self):
+        """Initialize a magic sword."""
+        super().__init__(
+            name="Magic Sword",
+            description="A legendary blade glowing with arcane power",
+            attack_bonus=25
+        )
+
+
 class Consumable(Item):
     """Base class for consumable items.
 

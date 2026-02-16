@@ -1,0 +1,9 @@
+2
+move north
+1
+move north
+1
+move north
+move north
+1
+quit

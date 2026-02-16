@@ -7,7 +7,7 @@ a final boss room.
 
 from rooms import EmptyRoom, MonsterRoom, TreasureRoom, BossRoom
 from characters import Goblin, Orc, Dragon
-from items import Sword, Staff, Dagger, HealthPotion, StrengthPotion
+from items import Sword, Staff, Dagger, HealthPotion, StrengthPotion, MagicSword
 
 
 class Dungeon:
@@ -23,19 +23,19 @@ class Dungeon:
     """
 
     def __init__(self):
-        """Initialize a new dungeon with 10 connected rooms.
+        """Initialize a new dungeon with 12 connected rooms.
 
         Creates a dungeon layout with:
         - 1 entrance room (empty)
         - 3 monster rooms with various enemies
-        - 3 treasure rooms with different items
+        - 5 treasure rooms with different items (including Magic Sword)
         - 2 additional empty rooms
         - 1 boss room with a Dragon
 
         All rooms are connected via directional exits (north, south, east, west)
         to create an explorable dungeon structure.
         """
-        # Create 10 rooms with different types
+        # Create 12 rooms with different types
         room1 = EmptyRoom("the dungeon entrance")
         room2 = MonsterRoom("a dark corridor", Goblin())
         room3 = TreasureRoom("a glittering chamber", Sword())
@@ -46,6 +46,8 @@ class Dungeon:
         room8 = MonsterRoom("a shadowy room", Goblin())
         room9 = TreasureRoom("a vault", Staff())
         room10 = BossRoom("the dragon's lair", Dragon())
+        room11 = TreasureRoom("an ancient armory", MagicSword())
+        room12 = TreasureRoom("a healing spring", HealthPotion())
 
         # Connect rooms to create branching paths
         # Main path: room1 -> room2 -> room5 -> room7 -> room10
@@ -64,6 +66,12 @@ class Dungeon:
         # Branch 3: room7 -> room8 -> room9
         room7.add_exit("east", room8)
         room8.add_exit("north", room9)
+
+        # Branch 4: room4 -> room11 (Magic Sword off the beaten path)
+        room4.add_exit("east", room11)
+
+        # Branch 5: room7 -> room12 (Healing spring accessible from main path)
+        room7.add_exit("west", room12)
 
         # Set entrance and starting position
         self.entrance = room1

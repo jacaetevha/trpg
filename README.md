@@ -49,6 +49,8 @@ This implementation includes the following creative features (15 points total):
 
 5. **Boss Battle (4 pts)** - Final boss room with powerful Dragon enemy that must be defeated to win
 
+6. **Branching Paths (4 pts)** - Multiple paths through the dungeon with different room types and challenges
+
 **Total: 15 points**
 
 ## Character Classes
