@@ -92,10 +92,10 @@ def test_map_display_room_types():
     map_display.build_map()
     output = map_display.render()
 
-    # Check that different room types appear in output
-    assert "ENEMY" in output or "Clear" in output  # Monster room
-    assert "ITEM" in output or "Empty" in output   # Treasure room
-    assert "BOSS" in output                        # Boss room
+    # Check that different room types appear in output (with Unicode symbols)
+    assert "⚔" in output   # Monster/boss room symbol
+    assert "◆" in output   # Treasure room symbol
+    assert "☠" in output   # Boss room symbol
 
 
 def test_display_map_function():
@@ -120,7 +120,7 @@ def test_map_display_cleared_monster_room():
     map_display.build_map()
     output = map_display.render()
 
-    assert "Clear" in output
+    assert "✓" in output  # Cleared room has checkmark symbol
 
 
 def test_map_display_looted_treasure_room():
@@ -135,4 +135,4 @@ def test_map_display_looted_treasure_room():
     map_display.build_map()
     output = map_display.render()
 
-    assert "Empty" in output
+    assert "○" in output  # Looted room has empty circle symbol

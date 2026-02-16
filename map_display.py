@@ -150,8 +150,8 @@ class MapDisplay:
             lines.append(room_line)
 
         lines.append("╠═══════════════════════════════════════════════════════╣")
-        lines.append("║ Legend: [[ YOU ]] = Current Position                  ║")
-        lines.append("║         [======] = Room    ─│ = Connections           ║")
+        lines.append("║ Legend: [[ YOU ]] = You    [ ☠ ⚔ ] = Boss             ║")
+        lines.append("║  [ ⚔ ! ] = Enemy   [ ◆ $ ] = Item   ─│ = Paths        ║")
         lines.append("╚═══════════════════════════════════════════════════════╝")
 
         return "\n".join(lines)
@@ -163,21 +163,21 @@ class MapDisplay:
             room: The room to get a name for
 
         Returns:
-            str: Shortened room identifier (9 chars for consistent formatting)
+            str: Shortened room identifier (8 chars for consistent formatting)
         """
-        # Check room type and return appropriate label (all 9 chars wide)
+        # Check room type and return appropriate label with Unicode symbols
         if hasattr(room, 'boss'):
-            return "[BOSS!!]"  # 8 chars
+            return "[ ☠ ⚔ ]"  # Boss room with skull and sword
         elif hasattr(room, 'monster') and not room.cleared:
-            return "[ENEMY!]"  # 8 chars
+            return "[ ⚔ ! ]"  # Monster room with sword
         elif hasattr(room, 'monster') and room.cleared:
-            return "[Clear.]"  # 8 chars
+            return "[ ✓ · ]"  # Cleared room with checkmark
         elif hasattr(room, 'treasure') and not room.looted:
-            return "[ ITEM ]"  # 8 chars
+            return "[ ◆ $ ]"  # Treasure room with diamond
         elif hasattr(room, 'treasure') and room.looted:
-            return "[Empty.]"  # 8 chars
+            return "[ ○ · ]"  # Empty treasure room
         else:
-            return "[======]"  # 8 chars
+            return "[ · · ]"  # Empty room
 
 
 def display_map(current_room):
