@@ -35,6 +35,8 @@ class Combat:
     def use_item(self, item_index):
         """Use an item from the player's inventory.
 
+        Consumables are removed after use, weapons are kept.
+
         Args:
             item_index (int): Index of the item in the inventory
 
@@ -46,7 +48,12 @@ class Combat:
 
         item = self.player.inventory[item_index]
         item.use(self.player)
-        self.player.inventory.pop(item_index)
+
+        # Only remove consumables, keep weapons
+        from items import Consumable
+        if isinstance(item, Consumable):
+            self.player.inventory.pop(item_index)
+
         return True
 
     def _check_combat_status(self):

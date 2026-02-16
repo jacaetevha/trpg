@@ -1,7 +1,7 @@
 import pytest
 from combat import Combat
 from characters import Warrior, Goblin, Orc
-from items import HealthPotion
+from items import HealthPotion, Sword
 
 def test_combat_initialization():
     player = Warrior()
@@ -64,3 +64,28 @@ def test_use_item_invalid_index():
     combat = Combat(player, monster)
     result = combat.use_item(0)
     assert result is False
+
+def test_consumable_removed_after_use():
+    """Test that consumables are removed from inventory after use."""
+    player = Warrior()
+    player.inventory = [HealthPotion()]
+    player.current_hp = 50
+    monster = Goblin()
+    combat = Combat(player, monster)
+
+    assert len(player.inventory) == 1
+    combat.use_item(0)
+    assert len(player.inventory) == 0  # Consumable removed
+
+def test_weapon_kept_after_use():
+    """Test that weapons remain in inventory after use."""
+    player = Warrior()
+    initial_attack = player.attack_power
+    player.inventory = [Sword()]
+    monster = Goblin()
+    combat = Combat(player, monster)
+
+    assert len(player.inventory) == 1
+    combat.use_item(0)
+    assert len(player.inventory) == 1  # Weapon kept
+    assert player.attack_power == initial_attack + 10  # Sword effect applied
