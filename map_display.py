@@ -150,8 +150,10 @@ class MapDisplay:
             lines.append(room_line)
 
         lines.append("╠═══════════════════════════════════════════════════════╣")
-        lines.append("║ Legend: [[ YOU ]] = You    [ ☠ ⚔ ] = Boss             ║")
-        lines.append("║  [ ⚔ ! ] = Enemy   [ ◆ $ ] = Item   ─│ = Paths        ║")
+        lines.append("║ Legend: [[ YOU ]] = You                               ║")
+        lines.append("║  [ ☠ ⚔ ] = Boss          [ ⚔ ! ] = Enemy              ║")
+        lines.append("║  [ · · ] = Empty Room    [ ◆ $ ] = Treasure Room      ║")
+        lines.append("║  [ ✓ · ] = Cleared Room  [ ○ · ] = Looted Room        ║")
         lines.append("╚═══════════════════════════════════════════════════════╝")
 
         return "\n".join(lines)
