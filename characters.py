@@ -64,6 +64,20 @@ class Character:
         """
         return target.take_damage(self.attack_power)
 
+    def equip_weapon(self, weapon):
+        """Equip a weapon, replacing any currently equipped weapon.
+
+        Args:
+            weapon: The weapon to equip (must have attack_bonus attribute)
+        """
+        # Unequip current weapon if one is equipped
+        if hasattr(self, 'equipped_weapon') and self.equipped_weapon is not None:
+            self.attack_power -= self.equipped_weapon.attack_bonus
+
+        # Equip new weapon
+        self.attack_power += weapon.attack_bonus
+        self.equipped_weapon = weapon
+
 
 class Warrior(Character):
     """Warrior class - high HP and defense, power strike ability.
