@@ -43,9 +43,13 @@ class Character:
 
         Args:
             damage (int): Raw damage amount
+
+        Returns:
+            int: Actual damage dealt after defense reduction
         """
         actual_damage = max(0, damage - self.defense)
         self.current_hp = max(0, self.current_hp - actual_damage)
+        return actual_damage
 
     def attack(self, target):
         """Attack another character.
@@ -56,6 +60,4 @@ class Character:
         Returns:
             int: Actual damage dealt
         """
-        target.take_damage(self.attack_power)
-        actual_damage = max(0, self.attack_power - target.defense)
-        return actual_damage
+        return target.take_damage(self.attack_power)
