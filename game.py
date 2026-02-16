@@ -8,6 +8,7 @@ from colorama import Fore, Style, init
 from characters import Warrior, Mage, Rogue
 from dungeon import Dungeon
 from combat import Combat
+from map_display import display_map
 
 # Initialize colorama
 init(autoreset=True)
@@ -220,6 +221,7 @@ class Game:
         print(f"{Fore.GREEN}stats{Style.RESET_ALL} - Display your current stats")
         print(f"{Fore.GREEN}inventory{Style.RESET_ALL} - View your inventory")
         print(f"{Fore.GREEN}look{Style.RESET_ALL} - Look around the current room")
+        print(f"{Fore.GREEN}map{Style.RESET_ALL} - Display dungeon map showing nearby rooms")
         print(f"{Fore.GREEN}help{Style.RESET_ALL} - Show this command list")
         print(f"{Fore.GREEN}quit{Style.RESET_ALL} - Quit the game")
 
@@ -272,6 +274,10 @@ class Game:
 
             elif command == "look":
                 self.display_room()
+
+            elif command == "map":
+                map_output = display_map(self.dungeon.current_room)
+                print(map_output)
 
             elif command == "help":
                 self.show_commands()
