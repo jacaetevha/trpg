@@ -86,6 +86,9 @@ class MapDisplay:
         Returns:
             str: Multi-line string representation of the map
         """
+        CELL_WIDTH = 10  # Width of each room cell
+        CONN_WIDTH = 1   # Width of connection character
+
         lines = []
         lines.append("\n╔═══════════════════════════════════════════════════════╗")
         lines.append("║                    DUNGEON MAP                        ║")
@@ -95,45 +98,51 @@ class MapDisplay:
         for y in range(self.GRID_SIZE):
             # Render vertical connections (north-south)
             if y > 0:
-                conn_line = "║ "
+                parts = []
                 for x in range(self.GRID_SIZE):
                     if self.grid[y][x] and self.grid[y-1][x]:
                         # Check if there's actually a connection
                         if 'south' in self.grid[y-1][x].exits and self.grid[y-1][x].exits['south'] == self.grid[y][x]:
-                            conn_line += "        │        "
+                            parts.append("    │     ")
                         else:
-                            conn_line += "                 "
+                            parts.append(" " * CELL_WIDTH)
                     else:
-                        conn_line += "                 "
+                        parts.append(" " * CELL_WIDTH)
+
                     if x < self.GRID_SIZE - 1:
-                        conn_line += " "
-                lines.append(conn_line + " ║")
+                        parts.append(" " * CONN_WIDTH)
+
+                conn_line = "║ " + "".join(parts) + " ║"
+                lines.append(conn_line)
 
             # Render rooms and horizontal connections
-            room_line = "║ "
+            parts = []
             for x in range(self.GRID_SIZE):
                 room = self.grid[y][x]
                 if room:
                     # Check if this is the current room
                     if room == self.current_room:
-                        room_line += "  [[ YOU ]]  "
+                        cell = "[[ YOU ]]"
                     else:
-                        room_name = self._get_room_display_name(room)
-                        room_line += f"  {room_name}  "
+                        cell = self._get_room_display_name(room)
+
+                    # Center the cell content
+                    parts.append(cell.center(CELL_WIDTH))
 
                     # Add horizontal connection
                     if x < self.GRID_SIZE - 1:
                         next_room = self.grid[y][x+1]
                         if next_room and 'east' in room.exits and room.exits['east'] == next_room:
-                            room_line += "─"
+                            parts.append("─")
                         else:
-                            room_line += " "
+                            parts.append(" ")
                 else:
-                    room_line += "              "
+                    parts.append(" " * CELL_WIDTH)
                     if x < self.GRID_SIZE - 1:
-                        room_line += " "
+                        parts.append(" ")
 
-            lines.append(room_line + " ║")
+            room_line = "║ " + "".join(parts) + " ║"
+            lines.append(room_line)
 
         lines.append("╠═══════════════════════════════════════════════════════╣")
         lines.append("║  Legend: [[ YOU ]] = Current Position                ║")
@@ -149,21 +158,21 @@ class MapDisplay:
             room: The room to get a name for
 
         Returns:
-            str: Shortened room identifier
+            str: Shortened room identifier (9 chars for consistent formatting)
         """
-        # Check room type and return appropriate label
+        # Check room type and return appropriate label (all 9 chars wide)
         if hasattr(room, 'boss'):
-            return "[BOSS!!]"
+            return "[BOSS!!]"  # 8 chars
         elif hasattr(room, 'monster') and not room.cleared:
-            return "[ENEMY!]"
+            return "[ENEMY!]"  # 8 chars
         elif hasattr(room, 'monster') and room.cleared:
-            return "[Clear.]"
+            return "[Clear.]"  # 8 chars
         elif hasattr(room, 'treasure') and not room.looted:
-            return "[ITEM! ]"
+            return "[ ITEM ]"  # 8 chars
         elif hasattr(room, 'treasure') and room.looted:
-            return "[Empty.]"
+            return "[Empty.]"  # 8 chars
         else:
-            return "[======]"
+            return "[======]"  # 8 chars
 
 
 def display_map(current_room):
