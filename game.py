@@ -114,8 +114,6 @@ class Game:
         # Check if we need to start combat
         if room.is_monster_room() and not room.cleared:
             self.start_combat(room.monster, room)
-        elif room.is_boss_room() and not room.cleared:
-            self.start_combat(room.boss, room)
 
     def start_combat(self, monster, room):
         """Start a combat encounter.
