@@ -56,6 +56,6 @@ class Character:
         Returns:
             int: Actual damage dealt
         """
-        damage = max(0, self.attack_power - target.defense)
         target.take_damage(self.attack_power)
-        return damage
+        actual_damage = max(0, self.attack_power - target.defense)
+        return actual_damage
