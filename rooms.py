@@ -176,12 +176,15 @@ class TreasureRoom(Room):
             return f"You enter {self.description}. You found a {self.treasure.name}!"
 
 
-class BossRoom(Room):
+class BossRoom(MonsterRoom):
     """
     A room containing a boss monster.
 
+    BossRoom is a special type of MonsterRoom with a more powerful enemy.
+
     Attributes:
-        boss (Character): The boss monster in this room.
+        monster (Character): The boss monster (inherited from MonsterRoom).
+        boss (Character): Alias for monster attribute for backwards compatibility.
         cleared (bool): Whether the boss has been defeated.
     """
 
@@ -193,9 +196,9 @@ class BossRoom(Room):
             description (str): A description of the room.
             boss (Character): The boss monster in this room.
         """
-        super().__init__(description)
-        self.boss = boss
-        self.cleared = False
+        super().__init__(description, boss)
+        # Keep boss as an alias for backwards compatibility
+        self.boss = self.monster
 
     def enter(self, player):
         """
